@@ -23,7 +23,6 @@
 # Сборщик
 [Gulp](http://gulpjs.com/)
 
-Все файлы js-скриптов и css сжимаются и объединяются в один.
 Плагины:
 * gulp-sass
 * gulp-autoprefixer
