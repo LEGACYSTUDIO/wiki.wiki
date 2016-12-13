@@ -44,7 +44,6 @@ gulp.task('sass', function(){
 });
 
 gulp.task('default', ['sass'], function(){
-	reload.listen();
 	gulp.watch(sass_path, ['sass']);
 });
 ```
