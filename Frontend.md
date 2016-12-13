@@ -34,7 +34,6 @@
 
 var gulp = require('gulp');
 var sass = require('gulp-sass');
-var prefix = require('gulp-autoprefixer');
 
 var sass_path = './sass/**/*.scss';
 var css_path = './css';
@@ -42,9 +41,7 @@ var css_path = './css';
 gulp.task('sass', function(){
 	gulp.src(sass_path)
 		.pipe(sass().on('error', sass.logError))
-		.pipe(prefix())
 		.pipe(gulp.dest(css_path))
-		.pipe(reload());
 });
 
 gulp.task('default', ['sass'], function(){
