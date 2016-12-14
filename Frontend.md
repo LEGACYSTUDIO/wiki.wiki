@@ -25,6 +25,8 @@
 * gulp-sass
 * gulp-autoprefixer
 * gulp-minify
+* gulp-livereload
+* gulp-clean-css
 
 Пример Gulpfile.js
 ```javascript
