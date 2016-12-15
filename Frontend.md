@@ -27,6 +27,7 @@
 * gulp-minify
 * gulp-livereload
 * gulp-clean-css
+* uglify-js
 
 Пример Gulpfile.js
 ```javascript
