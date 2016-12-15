@@ -21,6 +21,14 @@
 # Сборщик
 [Gulp](http://gulpjs.com/)
 
+Для работы сборщика требуется [node.js](https://nodejs.org/en/) и пакетный менеджер npm.
+
+Для установки плагинов используется команда:
+
+```bash
+npm install gulp --save-dev
+```
+
 Плагины:
 * gulp-sass
 * gulp-autoprefixer
