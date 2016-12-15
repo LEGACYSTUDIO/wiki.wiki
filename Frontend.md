@@ -32,7 +32,7 @@ npm install gulp gulp-sass gulp-uglify --save-dev
 Плагины:
 * [gulp-sass](https://www.npmjs.com/package/gulp-sass) - компилятор файлов scss
 * [gulp-autoprefixer](https://www.npmjs.com/package/gulp-autoprefixer) - добавление префиксов под разные браузеры
-* [gulp-livereload](https://www.npmjs.com/package/gulp-livereload) - автоматическое обновление страницы в браузере при сохранении изменений в файле 
+* [gulp-livereload](https://www.npmjs.com/package/gulp-livereload) - автоматическое обновление страницы в браузере
 * [gulp-clean-css](https://www.npmjs.com/package/gulp-clean-css) - минимизирует css 
 * [uglify-js](https://www.npmjs.com/package/uglify-js) - минимизирует код js
 
