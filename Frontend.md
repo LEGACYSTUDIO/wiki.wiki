@@ -27,7 +27,7 @@
 * gulp-minify
 * gulp-livereload
 * gulp-clean-css
-* uglify-js
+* [uglify-js](https://www.npmjs.com/package/uglify-js) - минимизирует код js
 
 Пример Gulpfile.js
 ```javascript
