@@ -35,6 +35,7 @@ npm install gulp gulp-sass gulp-uglify --save-dev
 * [gulp-livereload](https://www.npmjs.com/package/gulp-livereload) - автоматическое обновление страницы в браузере
 * [gulp-clean-css](https://www.npmjs.com/package/gulp-clean-css) - минимизирует css 
 * [uglify-js](https://www.npmjs.com/package/uglify-js) - минимизирует код js
+* [gulp-concat](https://www.npmjs.com/package/gulp-concat) - склеивает файлы
 
 Пример Gulpfile.js
 ```javascript
