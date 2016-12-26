@@ -34,8 +34,10 @@ npm install gulp gulp-sass gulp-uglify --save-dev
 * [gulp-autoprefixer](https://www.npmjs.com/package/gulp-autoprefixer) - добавление префиксов под разные браузеры
 * [gulp-livereload](https://www.npmjs.com/package/gulp-livereload) - автоматическое обновление страницы в браузере
 * [gulp-clean-css](https://www.npmjs.com/package/gulp-clean-css) - минимизирует css 
-* [uglify-js](https://www.npmjs.com/package/uglify-js) - минимизирует код js
+* [gulp-jsmin](https://www.npmjs.com/package/gulp-jsmin) - минимизирует код js
 * [gulp-concat](https://www.npmjs.com/package/gulp-concat) - склеивает файлы
+* [gulp-rename](https://www.npmjs.com/package/gulp-rename) - переименовывает файлы
+* [gulp-webserver](https://www.npmjs.com/package/gulp-webserver) - веб-сервер
 
 Пример Gulpfile.js
 ```javascript
