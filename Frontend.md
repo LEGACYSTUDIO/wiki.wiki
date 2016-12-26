@@ -26,7 +26,7 @@
 Установка плагинов:
 
 ```bash
-npm install gulp gulp-sass gulp-uglify --save-dev
+npm install ПЛАГИНЫ --save-dev
 ```
 
 Плагины:
