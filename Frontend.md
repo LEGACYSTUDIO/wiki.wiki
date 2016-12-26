@@ -37,7 +37,9 @@ npm install gulp gulp-sass gulp-uglify --save-dev
 * [gulp-jsmin](https://www.npmjs.com/package/gulp-jsmin) - минимизирует код js
 * [gulp-concat](https://www.npmjs.com/package/gulp-concat) - склеивает файлы
 * [gulp-rename](https://www.npmjs.com/package/gulp-rename) - переименовывает файлы
-* [gulp-webserver](https://www.npmjs.com/package/gulp-webserver) - веб-сервер
+* [gulp-connect](https://www.npmjs.com/package/gulp-connect) - веб-сервер
+* [gulp-watch](https://www.npmjs.com/package/gulp-connect) - слежение за изменениями файлов
+
 
 Пример Gulpfile.js
 ```javascript
