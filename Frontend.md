@@ -39,6 +39,8 @@ npm install ПЛАГИНЫ --save-dev
 * [gulp-rename](https://www.npmjs.com/package/gulp-rename) - переименовывает файлы
 * [gulp-connect](https://www.npmjs.com/package/gulp-connect) - веб-сервер
 * [gulp-watch](https://www.npmjs.com/package/gulp-connect) - слежение за изменениями файлов
+* [gulp-clean](https://www.npmjs.com/package/gulp-clean) - удаляет файлы и директории
+* [gulp-file-include](https://www.npmjs.com/package/gulp-file-include) - шаблонизатор
 
 
 Пример Gulpfile.js
