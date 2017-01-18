@@ -38,7 +38,7 @@ npm install ПЛАГИНЫ --save-dev
 * [gulp-concat](https://www.npmjs.com/package/gulp-concat) - склеивает файлы
 * [gulp-rename](https://www.npmjs.com/package/gulp-rename) - переименовывает файлы
 * [gulp-connect](https://www.npmjs.com/package/gulp-connect) - веб-сервер
-* [gulp-watch](https://www.npmjs.com/package/gulp-connect) - слежение за изменениями файлов
+* [gulp-watch](https://www.npmjs.com/package/gulp-watch) - слежение за изменениями файлов
 * [gulp-clean](https://www.npmjs.com/package/gulp-clean) - удаляет файлы и директории
 * [gulp-file-include](https://www.npmjs.com/package/gulp-file-include) - шаблонизатор
 * [gulp.spritesmith](https://www.npmjs.com/package/gulp.spritesmith) - генератор спрайтов
