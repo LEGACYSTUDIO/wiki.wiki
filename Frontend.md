@@ -66,6 +66,12 @@ project/
 npm install ПЛАГИНЫ --save-dev
 ```
 
+Установка модулей gulp из package.json
+
+```bash
+npm install
+```
+
 Плагины:
 * [gulp-sass](https://www.npmjs.com/package/gulp-sass) - компилятор файлов scss
 * [gulp-autoprefixer](https://www.npmjs.com/package/gulp-autoprefixer) - добавление префиксов под разные браузеры
