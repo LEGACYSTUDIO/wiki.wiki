@@ -21,36 +21,36 @@
 # Структура проекта
 ``` ruby
 project/
-+--assets/               # файлы проекта до сборки
-   +--img/               # изображения до сжатия
-   +--fonts/             # шрифты
-   +--sass/              # sass
++--assets/                    # файлы проекта до сборки
+   +--img/                    # изображения до сжатия
+   +--fonts/                  # шрифты
+   +--sass/                   # sass
    ¦  +--base/           
-   ¦  ¦  +--components/  # блоки sass, библиотеки
-   ¦  ¦  +--mixins/      # миксины sass
-   ¦  +--variables.scss  # переменные sass
-   ¦  +--main.scss       # @include components, vendor
-   +--js/                # js
+   ¦  ¦  +--components/       # блоки sass, библиотеки
+   ¦  ¦  +--mixins/           # миксины sass
+   ¦  +--variables.scss       # переменные sass
+   ¦  +--main.scss            # @include components, vendor
+   +--js/                     # js
    ¦  +--base/
-   ¦  ¦  +--vendor/      # e.g. JQuery
-   ¦  ¦  +--components/  # прочие плагины
+   ¦  ¦  +--vendor/           # e.g. JQuery
+   ¦  ¦  +--components/       # прочие плагины
    ¦  +--custom.js
    +--svg/
-   +--pages/             # html
-      +--/blocks         # повторяющиеся блоки (header, footer, ...)
-+--build/                # файлы проекта после сборки
+   +--pages/                  # html
+      +--/blocks              # повторяющиеся блоки (header, footer, ...)
++--build/                     # файлы проекта после сборки
    +--css/               
-   ¦  +--styles.min.css  # минимизированный css
+   ¦  +--styles.min.css       # минимизированный css
    +--js/
-   ¦  +--custom.min.js   # минимизированный js
+   ¦  +--custom.min.js        # минимизированный js
    +--img/
-   ¦  +--svg/            # цельный файл svg
-   +--fonts/             # шрифты
-   +--index.html         # index.html
-   +--...                # тут же остальные html файлы после сборки
+   ¦  +--svg/                 # цельный файл svg
+   +--fonts/                  # шрифты
+   +--index.html              # index.html
+   +--...                     # тут же остальные html файлы после сборки
 +--gulpfile.js           
 +--package.json
-+--.gitignore            # ignore node_modules | ignore build
++--.gitignore                 # ignore node_modules | ignore build
 ```
 
 # Сборщик
@@ -84,12 +84,12 @@ npm install ПЛАГИНЫ --save-dev
 'use strict';
 
 // подключение нужных плагинов для работы
-var gulp = require('gulp');                                     // сам сборщик
-var sass = require('gulp-sass');                                // sass
-var prefix = require('gulp-autoprefixer');                      // префиксы -webkit, -moz, -o, -ms
-var changed = require('gulp-changed');                          // слежка за изменениями файлов для запуска задач
+var gulp = require('gulp');                      // сам сборщик
+var sass = require('gulp-sass');                 // sass
+var prefix = require('gulp-autoprefixer');       // префиксы -webkit, -moz, -o, -ms
+var changed = require('gulp-changed');           // слежка за изменениями файлов для запуска задач
 
-// путь к файлам, которые будут собираться/компилироваться
+// путь к файлам, которые будут собираться
 var assets = './assets/';
 // путь куда все скидывается после сборки
 var build = './build/';
