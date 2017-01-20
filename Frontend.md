@@ -20,29 +20,35 @@
 
 # Структура проекта
 ``` ruby
-+--assets/
-   +--img/
-   +--fonts/
-   +--sass/
-   ¦  +--base/
-   ¦  +--styles.scss
+project/
++--assets/               # файлы проекта до сборки
+   +--img/               # изображения до сжатия
+   +--fonts/             # шрифты
+   +--sass/              # sass
+   ¦  +--base/           
+   ¦  ¦  +--components/  # блоки sass, библиотеки
+   ¦  ¦  +--mixins/      # миксины sass
+   ¦  +--variables.scss  # переменные sass
+   ¦  +--main.scss       # @include components, vendor
    +--js/
    ¦  +--base/
+   ¦  ¦  +--vendor/      # e.g. JQuery
+   ¦  ¦  +--components/  # прочие плагины
    ¦  +--custom.js
    +--svg/
    +--pages/
       +--/blocks
-+--build/
-   +--css/
-   ¦  +--styles.min.css
++--build/                # файлы проекта после сборки
+   +--css/               
+   ¦  +--styles.min.css  # минимизированный css
    +--js/
-   ¦  +--custom.min.js
+   ¦  +--custom.min.js   # минимизированный js
    +--img/
-   ¦  +--svg/
-   +--fonts/
-+--gulpfile.js
+   ¦  +--svg/            # цельный файл svg
+   +--fonts/             # шрифты
++--gulpfile.js           
 +--package.json
-+--.gitignore
++--.gitignore            # ignore node_modules | ignore build
 ```
 
 # Сборщик
