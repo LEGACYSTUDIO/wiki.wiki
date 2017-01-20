@@ -23,7 +23,7 @@
 +--assets/
    +--img/
    +--fonts/
-   ¦  +--sass/
+   +--sass/
    ¦  +--base/
    ¦  +--styles.scss
    +--js/
