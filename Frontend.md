@@ -84,81 +84,27 @@ npm install ПЛАГИНЫ --save-dev
 'use strict';
 
 // подключение нужных плагинов для работы
-var gulp = require('gulp'); // сам сборщик
-var sass = require('gulp-sass'); 
-var prefix = require('gulp-autoprefixer');
-var cleancss = require('gulp-clean-css');
-var watch = require('gulp-watch');
-var connect = require('gulp-connect');
-var concat = require('gulp-concat');
-var rename = require('gulp-rename');
-var jsmin = require('gulp-jsmin');
-var changed = require('gulp-changed');
-var fileinclude = require('gulp-file-include');
+var gulp = require('gulp');                                     // сам сборщик
+var sass = require('gulp-sass');                                // sass
+var prefix = require('gulp-autoprefixer');                      // префиксы -webkit, -moz, -o, -ms
+var changed = require('gulp-changed');                          // слежка за изменениями файлов для запуска задач
 
 // путь к файлам, которые будут собираться/компилироваться
 var assets = './assets/';
-// путь куда все скидывать
+// путь куда все скидывается после сборки
 var build = './build/';
 
 // задача для компиляции sass, сжатия, склейки стилей, добавления префиксов
 gulp.task('scss', function(){
-	gulp.src([
-			assets+'sass/base/reset.css',
-			assets+'sass/base/jquery-ui.min.css',
-			assets+'sass/base/jquery.arcticmodal-0.3.css',
-			assets+'sass/base/gridlex-vars.scss',
-			assets+'sass/base/gridlex.scss',
-			assets+'sass/demomenu.scss',
-			assets+'sass/styles.scss',
-		])
+	gulp.src(assets+'**/*.scss')
 		.pipe(sass())
 		.pipe(prefix())
-		.pipe(cleancss())
-		.pipe(concat('styles.css'))
-		.pipe(rename({ suffix: '.min' }))
 		.pipe(changed(build+'css'))
 		.pipe(gulp.dest(build+'css'))
 });
 
-gulp.task('scripts', function(){
-	gulp.src([
-			assets+'js/jquery.min.js',
-			assets+'js/jquery-ui.min.js',
-			assets+'js/jquery.scrollUp.js',
-			assets+'js/scrollreveal.min.js',
-			assets+'js/jquery.parallax.js',
-			assets+'js/isotope.pkgd.min.js',
-			assets+'js/jquery.arcticmodal-0.3.min.js',
-			assets+'js/custom.js'
-		])
-		.pipe(jsmin())
-		.pipe(concat('custom.js'))
-		.pipe(rename({ suffix: '.min' }))
-		.pipe(changed(build+'js'))
-		.pipe(gulp.dest(build+'js'))
-});
-
-gulp.task('server', function() {
-	connect.server({
-		root: build,
-		port: 8888,
-	});
-});
-
-gulp.task('html', function() {
-	gulp.src(assets+'pages/*.html')
-		.pipe(fileinclude({
-			prefix: '@@',
-			basepath: '@file'
-		}))
-		.pipe(gulp.dest(build));
-});
-
-gulp.task('default', ['server', 'scss', 'scripts', 'html'], function(){
-	watch('./assets/sass/**/*.scss', function(){ gulp.start('scss') });
-	watch('./assets/js/*.js', function(){ gulp.start('scripts') });
-	watch('./assets/**/*.html', function(){ gulp.start('html') });	
+gulp.task('default', ['server'], function(){
+	gulp.watch('./assets/sass/**/*.scss', function(){ gulp.start('scss') });;	
 });
 ```
 
