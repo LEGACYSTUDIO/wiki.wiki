@@ -46,7 +46,8 @@ project/
    +--img/
    ¦  +--svg/            # цельный файл svg
    +--fonts/             # шрифты
-   +--index.html         # тут же остальные html файлы после сборки
+   +--index.html         # index.html
+   +--...                # тут же остальные html файлы после сборки
 +--gulpfile.js           
 +--package.json
 +--.gitignore            # ignore node_modules | ignore build
