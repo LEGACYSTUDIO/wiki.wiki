@@ -105,7 +105,7 @@ gulp.task('scss', function(){
 		.pipe(gulp.dest(build+'css'))
 });
 
-gulp.task('default', ['server'], function(){
+gulp.task('default', ['scss'], function(){
 	gulp.watch('./assets/sass/**/*.scss', function(){ gulp.start('scss') });;	
 });
 ```
