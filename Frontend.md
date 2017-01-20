@@ -38,6 +38,8 @@ project/
    +--svg/
    +--pages/                  # html
       +--/blocks              # повторяющиеся блоки (header, footer, ...)
+      +--index.html           # html
+      +--...                 
 +--build/                     # файлы проекта после сборки
    +--css/               
    ¦  +--styles.min.css       # минимизированный css
