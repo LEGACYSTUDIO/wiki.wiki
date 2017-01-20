@@ -23,25 +23,26 @@
 +--assets/
    +--img/
    +--fonts/
-      +--sass/
-      +--base/
-      +--styles.scss
+   ¦  +--sass/
+   ¦  +--base/
+   ¦  +--styles.scss
    +--js/
-      +--base/
-      +--custom.js
+   ¦  +--base/
+   ¦  +--custom.js
    +--svg/
    +--pages/
       +--/blocks
 +--build/
    +--css/
-      +--styles.min.css
+   ¦  +--styles.min.css
    +--js/
-      +--custom.min.js
+   ¦  +--custom.min.js
    +--img/
-      +--svg/
+   ¦  +--svg/
    +--fonts/
 +--gulpfile.js
 +--package.json
++--.gitignore
 ```
 
 # Сборщик
