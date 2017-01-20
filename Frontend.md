@@ -19,28 +19,30 @@
 [SASS](http://sass-lang.com/)
 
 # Структура проекта
-assets/
---img/
---fonts/
---sass/
-----base/
-----styles.scss
---js/
-----base/
-----custom.js
---svg/
---pages/
-----/blocks
-build/
---css/
-----styles.min.css
---js/
-----custom.min.js
---img/
-----svg/
---fonts/
-gulpfile.js
-package.json
+``` ruby
++--assets/
+   +--img/
+   +--fonts/
+      +--sass/
+      +--base/
+      +--styles.scss
+   +--js/
+      +--base/
+      +--custom.js
+   +--svg/
+   +--pages/
+      +--/blocks
++--build/
+   +--css/
+      +--styles.min.css
+   +--js/
+      +--custom.min.js
+   +--img/
+      +--svg/
+   +--fonts/
++--gulpfile.js
++--package.json
+```
 
 # Сборщик
 [Gulp](http://gulpjs.com/)
