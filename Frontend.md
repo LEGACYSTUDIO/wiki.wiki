@@ -66,7 +66,7 @@ project/
 npm install ПЛАГИНЫ --save-dev
 ```
 
-Установка модулей gulp из package.json
+Установка плагинов из package.json
 
 ```bash
 npm install
