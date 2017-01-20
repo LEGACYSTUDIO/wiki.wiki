@@ -30,14 +30,14 @@ project/
    ¦  ¦  +--mixins/      # миксины sass
    ¦  +--variables.scss  # переменные sass
    ¦  +--main.scss       # @include components, vendor
-   +--js/
+   +--js/                # js
    ¦  +--base/
    ¦  ¦  +--vendor/      # e.g. JQuery
    ¦  ¦  +--components/  # прочие плагины
    ¦  +--custom.js
    +--svg/
-   +--pages/
-      +--/blocks
+   +--pages/             # html
+      +--/blocks         # повторяющиеся блоки (header, footer, ...)
 +--build/                # файлы проекта после сборки
    +--css/               
    ¦  +--styles.min.css  # минимизированный css
@@ -46,6 +46,7 @@ project/
    +--img/
    ¦  +--svg/            # цельный файл svg
    +--fonts/             # шрифты
+   +--index.html         # тут же остальные html файлы после сборки
 +--gulpfile.js           
 +--package.json
 +--.gitignore            # ignore node_modules | ignore build
