@@ -20,6 +20,12 @@ npm install ПЛАГИНЫ --save-dev
 npm install
 ```
 
+Установка библиотек через bower
+
+```bash
+bower install jquery
+```
+
 Плагины:
 * [gulp-sass](https://www.npmjs.com/package/gulp-sass) - компилятор файлов scss
 * [gulp-autoprefixer](https://www.npmjs.com/package/gulp-autoprefixer) - добавление префиксов под разные браузеры
