@@ -88,6 +88,7 @@ npm install
 * [gulp-clean](https://www.npmjs.com/package/gulp-clean) - удаляет файлы и директории
 * [gulp-file-include](https://www.npmjs.com/package/gulp-file-include) - шаблонизатор
 * [gulp.spritesmith](https://www.npmjs.com/package/gulp.spritesmith) - генератор спрайтов
+* [gulp-debug](https://www.npmjs.com/package/gulp-debug) - информация по файлам, которые отслеживает gulp
 
 
 Пример Gulpfile.js
