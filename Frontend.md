@@ -34,7 +34,7 @@ project/
    ¦  +--base/
    ¦  ¦  +--vendor/           # e.g. JQuery
    ¦  ¦  +--components/       # прочие плагины
-   ¦  +--custom.js
+   ¦  +--main.js
    +--svg/
    +--pages/                  # html
       +--/blocks              # повторяющиеся блоки (header, footer, ...)
