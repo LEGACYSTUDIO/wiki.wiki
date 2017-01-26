@@ -55,6 +55,8 @@ project/
 +--.gitignore                 # ignore node_modules | ignore build
 ```
 
+[Репозиторий для клонирования](https://github.com/nazar9505/empty_frontend_project_structure)
+
 # Сборщик
 [Gulp](http://gulpjs.com/)
 
