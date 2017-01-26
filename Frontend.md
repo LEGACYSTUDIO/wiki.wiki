@@ -19,6 +19,9 @@
 [SASS](http://sass-lang.com/)
 
 # Структура проекта
+
+[Репозиторий для клонирования](https://github.com/nazar9505/empty_frontend_project_structure)
+
 ``` ruby
 project/
 +--assets/                    # файлы проекта до сборки
@@ -54,8 +57,6 @@ project/
 +--package.json
 +--.gitignore                 # ignore node_modules | ignore build
 ```
-
-[Репозиторий для клонирования](https://github.com/nazar9505/empty_frontend_project_structure)
 
 # Сборщик
 [Gulp](http://gulpjs.com/)
