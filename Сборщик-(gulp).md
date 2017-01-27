@@ -2,6 +2,8 @@
 
 [Как установить gulp v4](https://www.liquidlight.co.uk/blog/article/how-do-i-update-to-gulp-4/)
 
+Gulp v4 позволяет распараллелить задачи (с условием, что они не будут пересекаться).
+
 Для работы сборщика требуется [node.js](https://nodejs.org/en/) и пакетный менеджер npm.
 
 Модули для gulp следует устанавливать с флагом --save-dev. В таком случае их названия запишутся в package.json в devDependencies. При установке всех плагинов можно использовать флаг --production, в таком случае все плагины из devDependencies не установятся.
