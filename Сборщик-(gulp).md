@@ -37,13 +37,13 @@ bower install jquery
 * [gulp-concat](https://www.npmjs.com/package/gulp-concat) - склеивает файлы
 * [gulp-rename](https://www.npmjs.com/package/gulp-rename) - переименовывает файлы
 * [gulp-connect](https://www.npmjs.com/package/gulp-connect) - веб-сервер
-* [gulp-watch](https://www.npmjs.com/package/gulp-watch) - слежение за изменениями файлов
+* [gulp-watch](https://www.npmjs.com/package/gulp-watch) - следит за новыми файлами при watch
 * [gulp-clean](https://www.npmjs.com/package/gulp-clean) - удаляет файлы и директории
 * [gulp-file-include](https://www.npmjs.com/package/gulp-file-include) - шаблонизатор
 * [gulp.spritesmith](https://www.npmjs.com/package/gulp.spritesmith) - генератор спрайтов
 * [gulp-debug](https://www.npmjs.com/package/gulp-debug) - информация по файлам, которые отслеживает gulp
 * [gulp-if-else](https://www.npmjs.com/package/gulp-if-else) - позволяет собирать, используя условия
-* [gulp-changed](https://www.npmjs.com/package/gulp-changed) - начинает следить за новыми файлами во время watch (не нужно перезапускать gulp)
+* [gulp-changed](https://www.npmjs.com/package/gulp-changed) - исключает неизмененные файлы из watch
 * [gulp-sourcemaps](https://www.npmjs.com/package/gulp-sourcemaps) - показывает реальную структуру файлов до сборки
 
 
