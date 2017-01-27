@@ -43,6 +43,7 @@ bower install jquery
 * [gulp.spritesmith](https://www.npmjs.com/package/gulp.spritesmith) - генератор спрайтов
 * [gulp-debug](https://www.npmjs.com/package/gulp-debug) - информация по файлам, которые отслеживает gulp
 * [gulp-if-else](https://www.npmjs.com/package/gulp-if-else) - позволяет собирать, используя условия
+* [gulp-changed](https://www.npmjs.com/package/gulp-changed) - начинает следить за новыми файлами во время watch (не нужно перезапускать gulp)
 * [gulp-sourcemaps](https://www.npmjs.com/package/gulp-sourcemaps) - показывает реальную структуру файлов до сборки
 
 
