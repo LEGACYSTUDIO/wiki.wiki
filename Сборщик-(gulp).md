@@ -1,4 +1,5 @@
 [Gulp](http://gulpjs.com/)
+[Как установить gulp v4](https://www.liquidlight.co.uk/blog/article/how-do-i-update-to-gulp-4/)
 
 Для работы сборщика требуется [node.js](https://nodejs.org/en/) и пакетный менеджер npm.
 
