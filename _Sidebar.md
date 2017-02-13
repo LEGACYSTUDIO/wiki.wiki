@@ -7,5 +7,6 @@
       - [Mixins](Mixins)
   - [JS](JS)
     - [Библиотеки](Библиотеки)
+    - [AJAX](AJAX)
   - [Иконки](Иконки)
 * Backend
