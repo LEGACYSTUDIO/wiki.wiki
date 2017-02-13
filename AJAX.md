@@ -6,7 +6,7 @@
 {
    'status': 'ok',
    'id': 10,
-   'text: 'another text'
+   'text: 'another text',
    /* another fields */
 }
 ```
