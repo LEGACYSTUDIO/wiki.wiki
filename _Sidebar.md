@@ -10,6 +10,6 @@
     - [Библиотеки](Библиотеки)
     - [AJAX](AJAX)
   - [Иконки](Иконки)
-* Backend
-  -[Bitrix]
-    -[urlrewrite](Переопределяем-urlrewrite-в-Bitrix)
+- Backend
+  - [Bitrix]
+    - [urlrewrite](Переопределяем-urlrewrite-в-Bitrix)
