@@ -52,13 +52,10 @@ include_once($_SERVER['DOCUMENT_ROOT'].'/local/override/bitrix/modules/main/incl
 
 7. В настройках файла .htaccess заменем строки
 
-`
-RewriteCond %{REQUEST_FILENAME} !/bitrix/urlrewrite.php$
-RewriteRule ^(.*)$ /bitrix/urlrewrite.php [L]
-`
+`RewriteCond %{REQUEST_FILENAME} !/bitrix/urlrewrite.php$`
+`RewriteRule ^(.*)$ /bitrix/urlrewrite.php [L]`
+
 на
 
-`
-RewriteCond %{REQUEST_FILENAME} !/local/override/bitrix/urlrewrite.php$
-RewriteRule ^(.*)$ /local/override/bitrix/urlrewrite.php [L]
-`
+`RewriteCond %{REQUEST_FILENAME} !/local/override/bitrix/urlrewrite.php$`
+`RewriteRule ^(.*)$ /local/override/bitrix/urlrewrite.php [L]`
