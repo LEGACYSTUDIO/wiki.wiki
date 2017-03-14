@@ -13,3 +13,4 @@
 - Backend
   - [Bitrix]
     - [urlrewrite](Переопределяем-urlrewrite-в-Bitrix)
+    - [debug-function-%D0%B4%D0%BB%D1%8F-%D0%91%D0%B8%D1%82%D1%80%D0%B8%D0%BA%D1%81] (debug функция для Битрикс)
