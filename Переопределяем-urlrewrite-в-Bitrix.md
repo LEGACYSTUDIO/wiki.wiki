@@ -1,4 +1,4 @@
-Для переопределения urlrewrite.php в Bitrix используем следующие действия.
+Для переопределения urlrewrite.php в Bitrix используем следующее.
 
 1. Создаем нужный urlrewrite.php с правилами в папке /local/override/
 2. В файле 404.php меняем 
