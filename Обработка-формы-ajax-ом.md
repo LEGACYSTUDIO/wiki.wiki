@@ -8,60 +8,87 @@ callbackError - функция на ошибку от сервера
 Атрибут data-parent-loader - поиск лоадера в родительских элементах. Ели не равен "Y", ищем в форме.
 
 var fn = window[callback.function]; - вызов callback функций
+data-custom-onsubmit - вызов кастомной функции onsubmit при необходимости выполнится после успешной обработки формы по AJAX
+
+После успешной обработки формы в callback функцию возвращается объект формы и результаты обработки формы параметры fn.apply(null,form,[JSON.parse(result)]); 
+
+Для выполнения формы из js можно выполнить следующий код
+
+```javascript
+function Наша_функция(el,e){
+    var form = $(el);
+    e.stopImmediatePropagation();//Необходим для того что бы запрос формы не выполнялся 2 раза
+    if (isValid(form)) {
+        .....
+        ajax_form_handler(el, e);
+        .....
+    }
+}
+```
 
 ```javascript
 $(document).on('submit','.js-form-init',function(e){
-       var form_data = $(this).serialize();
-       var url = $(this).attr('action');
-       var method = $(this).attr('method');
-       if( $(this).attr('data-parent-loader') == 'Y'){
-           var parent = $(this);
-           var loader = $(parent).find('.loader');
-           while(loader.length == 0){
-               parent = $(parent).parent();
-               loader = $(parent).find('.loader');
-           }
-       }
-       else {
-           var loader = $(this).find('.loader');
-       }
+    ajax_form_handler(this, e);
+});
 
-       var callbackSuccess = $(this).attr('data-callback-success'); //{"function":"UpdatePhoto","params":"Y"}
-       var callbackError = $(this).attr('data-callback-error'); //{"function": "ErrorUpdatePhoto", "params": "Y"}
-       $(loader).removeClass('hide');
-       $.ajax(
-           {
-               url: url,
-               type: method,
-               data: form_data,
-               success:function(result){
-                  var resultJS = JSON.parse(result);
-                  if(resultJS['status'] == 'error'){
-                     callback = callbackError;
-                  }
-                    else if(resultJS['status'] == 'ok'){
-                      callback = callbackSuccess;
-                  }
-                  if(callback != '' && callback != undefined){
-                      callback = JSON.parse(callback);
-                      if(callback.function !='') {
-                          var fn = window[callback.function];
-                          if(typeof fn === "function") {
-                              if (callback.params == 'Y') {
-                                  fn.apply(null,[JSON.parse(result)]);
-                              }
-                              else {
-                                  fn();
-                              }
-                          }
-                          
-                      }
-                  }
-                  $(loader).addClass('hide');
-               }
-           }
-       );
-       e.preventDefault();
-   });
+function ajax_form_handler(el, event){
+    var form = $(el);
+    var form_data = form.serialize();
+    var url = form.attr('action');
+    var method = form.attr('method');
+    if( form.attr('data-parent-loader') == 'Y'){
+        var parent = form;
+        var loader = parent.find('.loader');
+        while(loader.length == 0){
+            parent = parent.parent();
+            loader = parent.find('.loader');
+        }
+    }
+    else {
+        var loader = form.find('.loader');
+    }
+    var callbackSuccess = form.attr('data-callback-success'); //{"function":"UpdatePhoto","params":"Y"}
+    var callbackError = form.attr('data-callback-error'); //{"function": "ErrorUpdatePhoto", "params": "Y"}
+    loader.removeClass('hide');
+    $.ajax(
+        {
+            url: url,
+            type: method,
+            data: form_data,
+            success:function(result){
+                var resultJS = JSON.parse(result);
+                if(resultJS['status'] == 'error'){
+                    callback = callbackError;
+                }
+                else if(resultJS['status'] == 'ok'){
+                    callback = callbackSuccess;
+
+                }
+                var afterOnsubmit = form.attr('data-custom-onsubmit');
+                if(afterOnsubmit!=''){
+                    var F = new Function (afterOnsubmit);
+                    F();
+                }
+                if(callback != '' && callback != undefined){
+                    callback = JSON.parse(callback);
+                    if(callback.function !='') {
+                        var fn = window[callback.function];
+                        if(typeof fn === "function") {
+                            if (callback.params == 'Y') {
+                                fn.apply(null,form,[JSON.parse(result)]);
+                            }
+                            else {
+                                fn();
+                            }
+                        }
+
+                    }
+                }
+                loader.addClass('hide');
+            }
+        }
+    );
+    event.preventDefault();
+}
 
 ```
