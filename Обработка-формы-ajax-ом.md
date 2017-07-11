@@ -50,6 +50,7 @@ function ajax_form_handler(el, event){
     var callbackSuccess = form.attr('data-callback-success'); //{"function":"UpdatePhoto","params":"Y"}
     var callbackError = form.attr('data-callback-error'); //{"function": "ErrorUpdatePhoto", "params": "Y"}
     loader.removeClass('hide');
+    var isAjaxBusy = false;
     $.ajax(
         {
             url: url,
@@ -85,6 +86,17 @@ function ajax_form_handler(el, event){
                     }
                 }
                 loader.addClass('hide');
+            },
+            beforeSend:function(){
+                if(isAjaxBusy){ 
+                     return false;
+                }
+                else{
+                     isAjaxBusy = true;
+                }
+            },
+            complete:function(){
+                 isAjaxBusy = false;
             }
         }
     );
