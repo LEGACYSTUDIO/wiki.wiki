@@ -18,6 +18,7 @@ data-custom-onsubmit - вызов кастомной функции onsubmit п�
 ```javascript
 function Наша_функция(el,e){
     var form = $(el);
+    e.preventDefault();
     e.stopImmediatePropagation();//Необходим для того что бы запрос формы не выполнялся 2 раза
     if (isValid(form)) {
         .....
