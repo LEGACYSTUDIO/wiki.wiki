@@ -8,6 +8,7 @@ callbackError - функция на ошибку от сервера
 Атрибут data-parent-loader - поиск лоадера в родительских элементах. Ели не равен "Y", ищем в форме.
 
 var fn = window[callback.function]; - вызов callback функций
+
 data-custom-onsubmit - вызов кастомной функции onsubmit при необходимости выполнится после успешной обработки формы по AJAX
 
 После успешной обработки формы в callback функцию возвращается объект формы и результаты обработки формы параметры fn.apply(null,form,[JSON.parse(result)]); 
