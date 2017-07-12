@@ -5,7 +5,10 @@ callbackError - функция на ошибку от сервера
 
 Обе функции - json-массив
 
-Атрибут data-parent-loader - поиск лоадера в родительских элементах. Ели не равен "Y", ищем в форме.
+Лоадер может быть, как внутри формы, так и вне.
+Атрибут data-parent-loader - поиск лоадера в родительских элементах. Ели не равен "Y", ищем в форме, иначе вверх по DOM-структуре. 
+
+Поиск осуществляется пошагово по родителям. Искомым является первый найденный лоадер.
 
 var fn = window[callback.function]; - вызов callback функций
 
@@ -40,14 +43,14 @@ function ajax_form_handler(el, event){
     var method = form.attr('method');
     if( form.attr('data-parent-loader') == 'Y'){
         var parent = form;
-        var loader = parent.find('.loader');
+        var loader = parent.find('.js-loader');
         while(loader.length == 0){
             parent = parent.parent();
-            loader = parent.find('.loader');
+            loader = parent.find('.js-loader');
         }
     }
     else {
-        var loader = form.find('.loader');
+        var loader = form.find('.js-loader');
     }
     var callbackSuccess = form.attr('data-callback-success'); //{"function":"UpdatePhoto","params":"Y"}
     var callbackError = form.attr('data-callback-error'); //{"function": "ErrorUpdatePhoto", "params": "Y"}
