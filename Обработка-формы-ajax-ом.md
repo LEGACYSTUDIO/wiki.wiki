@@ -79,42 +79,41 @@ function ajax_form_handler(el, event){
     var callbackError = form.attr('data-callback-error'); 
     loader.removeClass('hide');
     var isAjaxBusy = false;
-    $.ajax(
-        {
-            url: url,
-            type: method,
-            data: form_data,
-            success:function(result){
-                var resultJS = JSON.parse(result);
-                if(resultJS['status'] == 'error') callback = callbackError;
-                else if(resultJS['status'] == 'ok') callback = callbackSuccess;
-                    
-                var afterOnsubmit = form.attr('data-custom-onsubmit');
-                if(afterOnsubmit!=''){
-                    var F = new Function (afterOnsubmit);
-                    F();
-                }
-                if(callback != '' && callback != undefined){
-                    callback = JSON.parse(callback);
-                    if(callback.function !='') {
-                        var fn = window[callback.function];
-                        if(typeof fn === "function") {
-                            if (callback.params == 'Y') fn.apply(null,form,[JSON.parse(result)]);
-                            else fn();
-                        }
+    $.ajax({
+        url: url,
+        type: method,
+        data: form_data,
+        success:function(result){
+            var resultJS = JSON.parse(result);
+            if(resultJS['status'] == 'error') callback = callbackError;
+            else if(resultJS['status'] == 'ok') callback = callbackSuccess;
+                
+            var afterOnsubmit = form.attr('data-custom-onsubmit');
+            if(afterOnsubmit!=''){
+                var F = new Function (afterOnsubmit);
+                F();
+            }
+            if(callback != '' && callback != undefined){
+                callback = JSON.parse(callback);
+                if(callback.function !='') {
+                    var fn = window[callback.function];
+                    if(typeof fn === "function") {
+                        if (callback.params == 'Y') 
+                            fn.apply(null,form,[JSON.parse(result)]);
+                        else fn();
                     }
                 }
-                loader.addClass('hide');
-            },
-            beforeSend:function(){
-                if(isAjaxBusy) return false;
-                else isAjaxBusy = true;
-            },
-            complete:function(){
-                 isAjaxBusy = false;
             }
+            loader.addClass('hide');
+        },
+        beforeSend:function(){
+            if(isAjaxBusy) return false;
+            else isAjaxBusy = true;
+        },
+        complete:function(){
+             isAjaxBusy = false;
         }
-    );
+    });
     event.preventDefault();
 }
 
