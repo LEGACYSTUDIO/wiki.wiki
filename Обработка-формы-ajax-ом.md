@@ -53,8 +53,10 @@ function ajax_form_handler(el, event){
     else {
         var loader = form.find('.js-loader');
     }
-    var callbackSuccess = form.attr('data-callback-success'); //{"function":"UpdatePhoto","params":"Y"}
-    var callbackError = form.attr('data-callback-error'); //{"function": "ErrorUpdatePhoto", "params": "Y"}
+    //{"function":"UpdatePhoto","params":"Y"}
+    var callbackSuccess = form.attr('data-callback-success'); 
+    //{"function": "ErrorUpdatePhoto", "params": "Y"}
+    var callbackError = form.attr('data-callback-error'); 
     loader.removeClass('hide');
     var isAjaxBusy = false;
     $.ajax(
