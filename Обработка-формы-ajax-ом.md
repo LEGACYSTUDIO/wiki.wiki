@@ -3,18 +3,32 @@
 callbackSuccess - функция на успешный ответ от сервера
 callbackError - функция на ошибку от сервера
 
-Обе функции - json-массив
+Обе функции - строки с json-массивом.
 
 Лоадер может быть, как внутри формы, так и вне.
-Атрибут data-parent-loader - поиск лоадера в родительских элементах. Ели не равен "Y", ищем в форме, иначе вверх по DOM-структуре. 
+Атрибут data-parent-loader - поиск лоадера в родительских элементах. Если не равен "Y", ищем в форме, иначе вверх по DOM-структуре. 
 
 Поиск осуществляется пошагово по родителям. Искомым является первый найденный лоадер.
 
-var fn = window[callback.function]; - вызов callback функций
-
-data-custom-onsubmit - вызов кастомной функции onsubmit при необходимости выполнится после успешной обработки формы по AJAX
-
-После успешной обработки формы в callback функцию возвращается объект формы и результаты обработки формы параметры fn.apply(null,form,[JSON.parse(result)]); 
+```html
+<div class="wrapper">
+    <form 
+        class="form js-form-init" 
+        data-parent-loader="Y" 
+        data-callback-success='{"function":"UpdatePhoto","params":"Y"}' 
+        data-callback-error='{"function":"ErrorUpdatePhoto","params":"Y"}'>
+        ...
+        <!-- будет найден, если data-parent-loader="N" -->
+        <button>
+            <div class="loader js-loader"></div>
+            Отправить
+        </button>
+    </form>
+    
+    <!-- будет найден, если data-parent-loader="Y" -->
+    <div class="loader js-loader"></div>    
+</div>
+```
 
 Для выполнения формы из js можно выполнить следующий код
 
@@ -31,6 +45,12 @@ function Наша_функция(el,e){
     }
 }
 ```
+
+var fn = window[callback.function]; - вызов callback функций
+
+data-custom-onsubmit - вызов кастомной функции onsubmit при необходимости выполнится после успешной обработки формы по AJAX
+
+После успешной обработки формы в callback функцию возвращается объект формы и результаты обработки формы параметры fn.apply(null,form,[JSON.parse(result)]); 
 
 ```javascript
 $(document).on('submit','.js-form-init',function(e){
@@ -66,13 +86,9 @@ function ajax_form_handler(el, event){
             data: form_data,
             success:function(result){
                 var resultJS = JSON.parse(result);
-                if(resultJS['status'] == 'error'){
-                    callback = callbackError;
-                }
-                else if(resultJS['status'] == 'ok'){
-                    callback = callbackSuccess;
-
-                }
+                if(resultJS['status'] == 'error') callback = callbackError;
+                else if(resultJS['status'] == 'ok') callback = callbackSuccess;
+                    
                 var afterOnsubmit = form.attr('data-custom-onsubmit');
                 if(afterOnsubmit!=''){
                     var F = new Function (afterOnsubmit);
@@ -83,25 +99,16 @@ function ajax_form_handler(el, event){
                     if(callback.function !='') {
                         var fn = window[callback.function];
                         if(typeof fn === "function") {
-                            if (callback.params == 'Y') {
-                                fn.apply(null,form,[JSON.parse(result)]);
-                            }
-                            else {
-                                fn();
-                            }
+                            if (callback.params == 'Y') fn.apply(null,form,[JSON.parse(result)]);
+                            else fn();
                         }
-
                     }
                 }
                 loader.addClass('hide');
             },
             beforeSend:function(){
-                if(isAjaxBusy){ 
-                     return false;
-                }
-                else{
-                     isAjaxBusy = true;
-                }
+                if(isAjaxBusy) return false;
+                else isAjaxBusy = true;
             },
             complete:function(){
                  isAjaxBusy = false;
