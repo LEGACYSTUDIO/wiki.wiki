@@ -40,6 +40,7 @@ bower install jquery
 * [gulp-livereload](https://www.npmjs.com/package/gulp-livereload) - автоматическое обновление страницы в браузере
 * [gulp-clean-css](https://www.npmjs.com/package/gulp-clean-css) - минимизирует css 
 * [gulp-jsmin](https://www.npmjs.com/package/gulp-jsmin) - минимизирует код js
+* [gulp-changed](https://www.npmjs.com/package/gulp-changed) - собирает только измененные файлы
 * [gulp-concat](https://www.npmjs.com/package/gulp-concat) - склеивает файлы
 * [gulp-rename](https://www.npmjs.com/package/gulp-rename) - переименовывает файлы
 * [gulp-connect](https://www.npmjs.com/package/gulp-connect) - веб-сервер
