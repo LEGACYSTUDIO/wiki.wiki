@@ -118,3 +118,25 @@ function ajax_form_handler(el, event){
 }
 
 ```
+
+```html
+<form 
+        class="form js-form-init" 
+        data-callback-success='{"function":"send_form_call_back_success","params":"Y"}' 
+        data-callback-error='{"function":"send_form_call_back_error","params":"Y"}'>
+        ....
+</form>
+```
+Пример реализации callback функций success
+```javascript
+function send_form_call_back_success(el, res) {
+    //*Выполнение нашего кода после работы ajax*/
+}
+```
+Пример реализации callback функций error
+```javascript
+function send_form_call_back_error(el, res) {
+    /*Выполнение нашего кода после работы ajax*/
+}
+```
+
