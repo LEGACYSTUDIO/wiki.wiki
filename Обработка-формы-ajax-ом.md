@@ -62,6 +62,7 @@ function ajax_form_handler(el, event){
     var form_data = form.serialize();
     var url = form.attr('action');
     var method = form.attr('method');
+    if(method === undefined) method = "POST";
     if( form.attr('data-parent-loader') == 'Y'){
         var parent = form;
         var loader = parent.find('.js-loader');
@@ -99,7 +100,7 @@ function ajax_form_handler(el, event){
                     var fn = window[callback.function];
                     if(typeof fn === "function") {
                         if (callback.params == 'Y') 
-                            fn.apply(null,form,[JSON.parse(result)]);
+                            fn.apply(null,[form,JSON.parse(result)]);
                         else fn();
                     }
                 }
