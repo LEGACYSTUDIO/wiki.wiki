@@ -49,9 +49,9 @@ bower install jquery
 * [gulp-file-include](https://www.npmjs.com/package/gulp-file-include) - шаблонизатор
 * [gulp.spritesmith](https://www.npmjs.com/package/gulp.spritesmith) - генератор спрайтов
 * [gulp-debug](https://www.npmjs.com/package/gulp-debug) - информация по файлам, которые отслеживает gulp
-* [gulp-if-else](https://www.npmjs.com/package/gulp-if-else) - позволяет собирать, используя условия
+* [gulp-if](https://www.npmjs.com/package/gulp-if) - позволяет собирать, используя условия
 * [gulp-sourcemaps](https://www.npmjs.com/package/gulp-sourcemaps) - показывает реальную структуру файлов до сборки
-
+* [webpack-stream](https://github.com/shama/webpack-stream) - webpack, заточенный под gulp
 
 Пример Gulpfile.js
 ```javascript
