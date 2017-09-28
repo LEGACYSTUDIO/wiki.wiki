@@ -79,7 +79,7 @@ function ajax_form_handler(el, event){
     var callbackSuccess = form.attr('data-callback-success'); 
     //{"function": "ErrorUpdatePhoto", "params": "Y"}
     var callbackError = form.attr('data-callback-error'); 
-    loader.removeClass('hide');
+    loader.removeClass('hidden');
     var isAjaxBusy = false;
     $.ajax({
         url: url,
@@ -106,7 +106,7 @@ function ajax_form_handler(el, event){
                     }
                 }
             }
-            loader.addClass('hide');
+            loader.addClass('hidden');
         },
         beforeSend:function(){
             if(isAjaxBusy) return false;
