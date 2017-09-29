@@ -10,7 +10,7 @@ include_once($_SERVER['DOCUMENT_ROOT'].' /bitrix/modules/main/include/urlrewrite
 на
 
 ```php
-include_once($_SERVER['DOCUMENT_ROOT'].'/local/override/urlrewrite.php');
+include_once($_SERVER['DOCUMENT_ROOT'].'/local/override/bitrix/urlrewrite.php');
 ```
 
 3. Копируем файл /bitrix/modules/main/include/urlrewrite.php в /local/override/bitrix/modules/main/include/urlrewrite.php
